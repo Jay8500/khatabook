@@ -12,12 +12,13 @@ import { ThemeService } from './core/services/theme.service';
 import { UpdateService } from './core/services/update.service';
 import { Avatar } from './shared/avatar/avatar';
 import { BrandCredit } from './shared/brand-credit/brand-credit';
+import { HelpDesk } from './shared/help-desk/help-desk';
 import { Icon } from './shared/icon/icon';
 import { ToastHost } from './shared/toast-host/toast-host';
 
 @Component({
   selector: 'app-root',
-  imports: [Avatar, BrandCredit, Icon, RouterLink, RouterLinkActive, RouterOutlet, ToastHost],
+  imports: [Avatar, BrandCredit, HelpDesk, Icon, RouterLink, RouterLinkActive, RouterOutlet, ToastHost],
   templateUrl: './app.html',
 })
 export class App {

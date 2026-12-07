@@ -43,6 +43,7 @@
         </button>
 
         @if (auth.isLoggedIn() && !auth.needsOnboarding()) {
+          <app-help-desk />
           <a
             routerLink="/profile"
             class="grid size-9 shrink-0 place-items-center rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-surface hover:ring-primary"
