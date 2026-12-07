@@ -4,7 +4,10 @@ const url = Deno.env.get("SUPABASE_URL")!;
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-const noSession = { auth: { persistSession: false, autoRefreshToken: false } };
+const noSession = {
+  auth: { persistSession: false, autoRefreshToken: false },
+  db: { schema: Deno.env.get("KHATA_DB_SCHEMA") ?? "public" },
+};
 
 /** Bypasses RLS. Only for server-side work that has already checked the caller. */
 export const adminClient: SupabaseClient = createClient(url, serviceKey, noSession);

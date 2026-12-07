@@ -10,10 +10,11 @@ export class SupabaseService {
   private readonly injector = inject(Injector);
 
   /** Null until environment.ts has the project URL + anon key (Phase 2). */
-  readonly client: SupabaseClient | null =
+  readonly client: SupabaseClient<any, any, any> | null =
     environment.supabaseUrl && environment.supabaseAnonKey
       ? createClient(environment.supabaseUrl, environment.supabaseAnonKey, {
           auth: { persistSession: true, autoRefreshToken: true },
+          db: { schema: 'khata' },
         })
       : null;
 
